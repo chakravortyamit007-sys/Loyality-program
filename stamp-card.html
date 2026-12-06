@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Craft n Cafe | Stamp card</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--wood:#1A0E08;--wood2:#2A1810;--amber:#FFB347;--glow:#FF9A1F;--cream:#FFF1DC;--teal:#1F7A7D;--mute:#C9A98A;--red:#E5483D;--yellow:#F2C230;--green:#4CB05A;--blue:#3B7BE0}
+*{box-sizing:border-box;margin:0}
+body{background:var(--wood) repeating-linear-gradient(90deg,transparent 0 22px,rgba(255,170,70,.05) 22px 24px);color:var(--cream);font-family:'DM Sans',system-ui,sans-serif;min-height:100vh;padding:0 16px 40px;display:flex;justify-content:center;overflow-x:hidden}
+main{width:100%;max-width:420px}
+.sign{margin-top:22px;background:#241309;border:1px solid #4A2C16;border-radius:16px;padding:22px 14px 16px;text-align:center;position:relative;box-shadow:0 0 40px rgba(255,150,30,.18)}
+.pal{position:absolute;left:12px;top:10px;font-size:34px;transform:rotate(-14deg)}
+.cupi{position:absolute;right:12px;top:10px;width:46px;height:46px;filter:drop-shadow(0 0 6px var(--glow))}
+h1{font-family:'Pacifico',cursive;font-weight:400;font-size:40px;line-height:1.15;color:#FFF6E6;text-shadow:0 0 6px #FFD9A0,0 0 18px var(--glow),0 0 34px var(--glow);padding:12px 0 4px}
+.tag{font-family:'Pacifico',cursive;font-size:16px;color:var(--cream);margin-top:4px;text-shadow:0 0 8px rgba(255,160,50,.7)}
+.lead{text-align:center;color:var(--mute);font-size:15px;margin:20px 0 12px}
+.panel{background:var(--wood2);border:1px solid #4A2C16;border-radius:16px;padding:14px}
+.row{display:flex;gap:8px}
+input{flex:1;min-width:0;font:inherit;font-size:18px;padding:13px 14px;border-radius:12px;border:1.5px solid #5A3A20;background:#120905;color:var(--cream)}
+input::placeholder{color:#8B6F55}
+input:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+button{font:inherit;font-weight:700;font-size:16px;padding:13px 18px;border-radius:12px;border:0;background:var(--amber);color:#2B1500;cursor:pointer;box-shadow:0 0 16px rgba(255,150,30,.45)}
+button:active{transform:scale(.97)}
+.msg{min-height:20px;font-size:14px;margin-top:10px;color:#FFB3A8}
+.msg.ok{color:#B5EBC0}
+#card{display:none;margin-top:22px}
+.ticket{background:var(--wood2);border:2px solid var(--amber);border-radius:22px;box-shadow:0 0 22px rgba(255,150,30,.45),inset 0 0 22px rgba(255,150,30,.12);overflow:hidden}
+.head{padding:16px 18px 0;display:flex;justify-content:space-between;align-items:center}
+.head b{font-family:'Pacifico',cursive;font-weight:400;font-size:22px;color:#FFF6E6;text-shadow:0 0 10px var(--glow)}
+.head span{border:1.5px solid var(--amber);color:var(--amber);font-weight:700;font-size:14px;padding:4px 12px;border-radius:99px}
+.body{padding:14px 18px 8px}
+.bar{height:10px;background:#120905;border:1px solid #5A3A20;border-radius:99px;overflow:hidden}
+.fill{height:100%;background:var(--amber);box-shadow:0 0 10px var(--glow);border-radius:99px;transition:width .6s ease}
+.sub{font-size:15px;font-weight:500;margin:10px 0 18px;color:var(--cream)}
+.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px 10px}
+.cell{position:relative}
+.s{aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-size:15px;color:#8B6F55;border:2px dashed #6B4A2C;border-radius:50%}
+.s svg{width:56%;height:56%}
+.s.reward{border:2px solid var(--amber);color:var(--amber);font-size:24px;box-shadow:0 0 10px rgba(255,150,30,.5)}
+.s.on{border:2.5px solid var(--c);color:var(--c);background:rgba(255,255,255,.04);box-shadow:0 0 12px var(--c),inset 0 0 10px rgba(255,255,255,.06);animation:pop .45s cubic-bezier(.3,1.6,.5,1)}
+.s.on.reward{border-color:var(--c)}
+@keyframes pop{from{transform:scale(.3);opacity:0}to{transform:none;opacity:1}}
+.cell em{position:absolute;left:50%;bottom:-10px;transform:translateX(-50%);font-style:normal;font-size:10.5px;font-weight:700;background:var(--amber);color:#2B1500;padding:2px 7px;border-radius:99px;white-space:nowrap}
+.win{display:none;margin:22px 0 6px;border:1.5px solid var(--amber);background:rgba(255,179,71,.12);color:var(--cream);border-radius:14px;padding:13px;font-weight:700;text-align:center}
+.zones{display:flex;justify-content:space-around;border-top:1px dashed #6B4A2C;margin-top:14px;padding:12px 8px 14px;font-size:12px;color:var(--mute);text-align:center}
+.zones b{display:block;font-size:20px;margin-bottom:2px;font-weight:400}
+.foot2{display:flex;justify-content:space-between;padding:0 18px 14px;font-size:12px;color:var(--mute)}
+details{margin-top:22px;color:var(--mute);font-size:14px;text-align:center}
+summary{cursor:pointer;padding:6px 0}
+.staff{margin-top:10px;display:grid;gap:8px;text-align:left}
+.conf{position:fixed;top:-30px;font-size:24px;z-index:9;pointer-events:none;animation:fall 2.6s ease-in forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+@media (prefers-reduced-motion:reduce){.s.on,.conf{animation:none}.fill{transition:none}}
+</style>
+</head>
+<body>
+<main>
+  <header class="sign">
+    <span class="pal" aria-hidden="true">🎨</span>
+    <svg class="cupi" viewBox="0 0 48 48" fill="none" stroke="#FFE2B0" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
+      <path d="M17 8c-3 3 3 5 0 8M24 6c-3 3 3 6 0 10M31 8c-3 3 3 5 0 8"/>
+      <path d="M10 22h24v6a12 12 0 0 1-24 0z"/><path d="M34 24h2a4 4 0 0 1 0 8h-3"/><path d="M6 43h32"/>
+    </svg>
+    <h1>Craft n Cafe</h1>
+    <p class="tag">Sip • Sketch • Savour • Play</p>
+  </header>
+
+  <p class="lead">Collect stamps. Enjoy free treats.</p>
+
+  <section class="panel">
+    <input id="name" type="text" maxlength="40" placeholder="Your name" aria-label="Your name" autocomplete="name" style="width:100%;margin-bottom:8px">
+    <div class="row">
+      <input id="phone" type="tel" inputmode="numeric" maxlength="10" placeholder="Your mobile number" aria-label="Your mobile number" autocomplete="tel">
+      <button id="check">Show card</button>
+    </div>
+    <p class="msg" id="msg" role="status"></p>
+    <p style="font-size:12px;color:var(--mute);margin-top:6px">Your name and number are used only for your stamp card.</p>
+  </section>
+
+  <section id="card" aria-live="polite">
+    <div class="ticket">
+      <div class="head"><b>My stamp card</b><span id="count"></span></div>
+      <div class="body">
+        <div class="bar"><div class="fill" id="fill"></div></div>
+        <p class="sub" id="sub"></p>
+        <div class="grid" id="grid"></div>
+        <div class="win" id="win"></div>
+      </div>
+      <div class="zones"><span><b>☕</b>Cafe</span><span><b>🎨</b>Art &amp; Craft</span><span><b>🎮</b>Gaming Zone</span></div>
+      <div class="foot2"><span>1 stamp on every ₹399 spent</span><span>Valid for 3 months</span></div>
+    </div>
+  </section>
+
+  <details>
+    <summary>Staff only</summary>
+    <div class="staff">
+      <input id="pin" type="password" inputmode="numeric" placeholder="Staff PIN" aria-label="Staff PIN" autocomplete="off">
+      <button id="add">Add stamp to this number</button>
+    </div>
+  </details>
+</main>
+
+<script>
+/* ---------- Settings ---------- */
+const CONFIG = {
+  API_URL: "https://script.google.com/macros/s/AKfycbwoS5SNw4V8UFrkVFTgAegEHg0UrqTiRj5-2SIXjxuFQ0JvRGD2uUsr0Z7nBx8i3nZ8eg/exec",          // Paste your Google Apps Script web app URL here. Leave empty for demo mode.
+  DEMO_PIN: "1234",     // Used only in demo mode
+  HEAD_START: 2,        // New customers begin with 2 stamps
+  TOTAL: 10
+};
+
+const $ = id => document.getElementById(id);
+const colors = ["#E5483D","#F2C230","#4CB05A","#3B7BE0"];
+const icons = [
+  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 10h12v4a6 6 0 0 1-12 0z"/><path d="M17 11h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8 3c-1.5 1.5 1.5 2.5 0 4M12 3c-1.5 1.5 1.5 2.5 0 4"/></svg>',
+  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.5 0 2-1 1.5-2-.6-1.2.2-2.5 1.6-2.5H17a4 4 0 0 0 4-4C21 6.5 17 3 12 3z"/><circle cx="7.5" cy="11" r="1"/><circle cx="11" cy="7.5" r="1"/><circle cx="16" cy="8.5" r="1"/></svg>',
+  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="7" width="19" height="11" rx="5.5"/><path d="M7 10.5v4M5 12.5h4"/><circle cx="15.5" cy="11.5" r=".6"/><circle cx="18" cy="13.5" r=".6"/></svg>'
+];
+
+function say(t, ok){ const m=$("msg"); m.textContent=t; m.className="msg"+(ok?" ok":""); }
+
+async function api(params){
+  if(!CONFIG.API_URL){
+    const key="cnc_"+params.phone;
+    let n = null;
+    try{ n = localStorage.getItem(key); }catch(e){}
+    n = n===null ? CONFIG.HEAD_START : parseInt(n,10);
+    if(params.action==="add"){
+      if(params.pin!==CONFIG.DEMO_PIN) return {error:"Wrong PIN. Try again."};
+      n = n>=CONFIG.TOTAL ? 1 : n+1;
+    }
+    try{ localStorage.setItem(key,n); }catch(e){}
+    return {stamps:n};
+  }
+  const r = await fetch(CONFIG.API_URL,{method:"POST",headers:{"Content-Type":"text/plain"},body:JSON.stringify(params)});
+  return r.json();
+}
+
+function confetti(){
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const e=["☕","🍪","🎨","🎮","⭐"];
+  for(let i=0;i<22;i++){
+    const c=document.createElement("span"); c.className="conf";
+    c.textContent=e[i%e.length]; c.style.left=Math.random()*100+"vw"; c.style.animationDelay=Math.random()*.8+"s";
+    document.body.appendChild(c); setTimeout(()=>c.remove(),3600);
+  }
+}
+
+function draw(n, fresh){
+  const g=$("grid"); g.innerHTML="";
+  for(let i=1;i<=CONFIG.TOTAL;i++){
+    const cell=document.createElement("div"); cell.className="cell";
+    const d=document.createElement("div");
+    const reward = i===5 || i===10;
+    d.className="s"+(i<=n?" on":"")+(reward?" reward":"");
+    d.style.setProperty("--c", colors[(i-1)%4]);
+    if(reward) d.textContent = i===5?"🍪":"🎁";
+    else if(i<=n) d.innerHTML = icons[(i-1)%3];
+    else d.textContent = i;
+    if(i<=n && !(fresh && i===n)) d.style.animation="none";
+    cell.appendChild(d);
+    if(reward){ const t=document.createElement("em"); t.textContent=i===5?"Free cookie":"Free coffee"; cell.appendChild(t); }
+    g.appendChild(cell);
+  }
+  $("count").textContent = n+" / "+CONFIG.TOTAL;
+  $("fill").style.width = (n/CONFIG.TOTAL*100)+"%";
+  const left = n<5 ? 5-n : CONFIG.TOTAL-n;
+  const what = n<5 ? "a free cookie" : "a free coffee";
+  $("sub").textContent = n>=CONFIG.TOTAL ? "Card complete. Your coffee is on us." : left+(left===1?" stamp":" stamps")+" to go for "+what+".";
+  const w=$("win");
+  if(n===5){ w.style.display="block"; w.textContent="Free cookie unlocked. Show this screen at the counter."; if(fresh) confetti(); }
+  else if(n>=CONFIG.TOTAL){ w.style.display="block"; w.textContent="Free coffee unlocked. Show this screen at the counter."; if(fresh) confetti(); }
+  else w.style.display="none";
+  $("card").style.display="block";
+}
+
+function valid(){
+  const name=$("name").value.trim();
+  if(name.length<2){ say("Enter your name."); return null; }
+  const p=$("phone").value.replace(/\D/g,"");
+  if(p.length!==10){ say("Enter a 10-digit mobile number."); return null; }
+  return {phone:p,name:name};
+}
+
+$("check").addEventListener("click", async ()=>{
+  const v=valid(); if(!v) return;
+  say("Loading your card…");
+  try{ const r=await api({action:"get",phone:v.phone,name:v.name}); if(r.error){say(r.error);return;} say(""); draw(r.stamps,false); }
+  catch(e){ say("Couldn't load your card. Check your connection and try again."); }
+});
+
+$("add").addEventListener("click", async ()=>{
+  const v=valid(); if(!v) return;
+  const pin=$("pin").value; if(!pin){ say("Enter the staff PIN."); return; }
+  try{ const r=await api({action:"add",phone:v.phone,name:v.name,pin}); if(r.error){say(r.error);return;} say("Stamp added",true); draw(r.stamps,true); $("pin").value=""; }
+  catch(e){ say("Couldn't add the stamp. Try again."); }
+});
+
+$("phone").addEventListener("keydown", e=>{ if(e.key==="Enter") $("check").click(); });
+</script>
+</body>
+</html>
